@@ -1,2 +1,15 @@
+# Secrets
 .env
-.env.local
+.env.*
+!.env.example
+
+# AI assistant history
+.aider*
+
+# Local Compose overrides
+docker-compose.override.yml
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

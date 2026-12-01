@@ -1,0 +1,24 @@
+# Larger models: select with LITELLM_CONFIG=config.large.yaml in .env
+model_list:
+  - model_name: local-coder
+    litellm_params:
+      model: ollama_chat/qwen2.5-coder:7b
+      api_base: http://ollama:11434
+
+  - model_name: local-thinker
+    litellm_params:
+      model: ollama_chat/qwen3:8b
+      api_base: http://ollama:11434
+
+  - model_name: local-vision
+    litellm_params:
+      model: ollama_chat/qwen2.5vl:3b
+      api_base: http://ollama:11434
+
+  - model_name: local-embed
+    litellm_params:
+      model: ollama/nomic-embed-text
+      api_base: http://ollama:11434
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

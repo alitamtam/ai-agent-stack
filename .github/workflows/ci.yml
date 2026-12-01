@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create .env
+        run: make setup
+      - name: Validate Compose files
+        run: make validate
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh
+      - name: Lint YAML
+        run: yamllint -d relaxed docker-compose*.yml litellm .github
+      - name: Parse models from each LiteLLM config
+        run: |
+          for f in litellm/*.yaml; do
+            LITELLM_CONFIG="$(basename "$f")" ./scripts/pull-models.sh --list
+          done

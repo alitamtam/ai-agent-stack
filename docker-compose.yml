@@ -10,7 +10,7 @@ services:
     volumes:
       - ollama_data:/root/.ollama
     ports:
-      - "127.0.0.1:11434:11434"
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
 
   litellm:
     image: ghcr.io/berriai/litellm:main-latest
@@ -24,9 +24,9 @@ services:
     environment:
       - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY}
     volumes:
-      - ./litellm/config.yaml:/app/config.yaml:ro
+      - ./litellm/${LITELLM_CONFIG:-config.yaml}:/app/config.yaml:ro
     ports:
-      - "4000:4000"
+      - "${BIND_ADDRESS:-127.0.0.1}:${LITELLM_PORT:-4000}:4000"
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
@@ -44,7 +44,7 @@ services:
     volumes:
       - open_webui_data:/app/backend/data
     ports:
-      - "3000:8080"
+      - "${BIND_ADDRESS:-127.0.0.1}:${WEBUI_PORT:-3000}:8080"
 
 volumes:
   ollama_data:
